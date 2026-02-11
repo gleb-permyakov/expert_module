@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Модуль эксперт</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="./node_modules/utif/UTIF.js"></script>
+</head>
+<body>
+    <div class="background"></div>
+    
+    <nav class="panel nav-panel">
+        <div class="panel-left">
+            <button class="btn nav-btn">Библиотека</button>
+            <button class="btn nav-btn active">Эксперт</button>
+        </div>
+        <div class="panel-right">
+            <button class="btn">Личный кабинет</button>
+            <div class="icon"><img src="img/lk_icon.svg" alt="Личный кабинет" class="icon-img"></div>
+        </div>
+    </nav>
+    
+    <div class="panel tools-panel">
+        <button class="btn tool-btn" id="uploadImageBtn">Загрузить изображение</button>
+        <button class="btn tool-btn" id="brightnessBtn">Коррекция</button>
+        <button class="btn tool-btn" id="seamBtn">Найти шов</button>
+        <button class="btn tool-btn" id="lineBtn">Построить линию</button>
+        <button class="btn tool-btn" id="selectLineBtn">Выбрать линию</button>
+        <div class="zoom-controls-container"></div>
+    </div>
+    
+    <div class="site-wrapper">
+        <input type="file" id="fileInput" accept=".tif,.tiff,.jpg,.jpeg,.png,.gif" hidden>
+        
+        <div class="main-container">
+            <div class="content-left">
+                <div class="photo-frame" id="dropZone">
+                    <div class="placeholder" id="placeholder">
+                        <div class="upload-icon">📁</div>
+                        <span>Нажмите "Загрузить изображение" или перетащите файл сюда</span>
+                        <span class="upload-hint">Поддерживаются: TIFF, JPG, PNG, GIF</span>
+                    </div>
+                    <canvas id="tiffCanvas" hidden></canvas>
+                    <img id="previewImage" class="preview-image" alt="Предпросмотр" hidden>
+                </div>
+                
+                <div class="action-buttons" id="actionButtons" hidden>
+                    <button class="btn tool-btn" id="saveBtn">
+                        <span class="action-icon">💾</span>
+                        <span class="action-text">Сохранить в библиотеку</span>
+                    </button>
+                    <button class="btn tool-btn" id="deleteBtn">
+                        <span class="action-icon">🗑️</span>
+                        <span class="action-text">Удалить изображение</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="content-right">
+                <div class="chat-frame">
+                    <div class="frame-header"><span>ИИ помощник</span></div>
+                    <div class="frame-content" id="chatContent">
+                        <div class="message system">
+                            <span>Здравствуйте! Я ваш ИИ-помощник для анализа рентгеновских снимков.</span>
+                        </div>
+                        <div class="message system">
+                            <span>Загрузите рентгеновский снимок для начала анализа.</span>
+                        </div>
+                    </div>
+                    <div class="frame-input">
+                        <input type="text" placeholder="Загрузите изображение для начала..." class="input-field" id="chatInput" disabled>
+                        <button class="btn send-btn" id="sendBtn" disabled>➤</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

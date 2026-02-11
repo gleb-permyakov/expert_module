@@ -1,0 +1,465 @@
+/* ====== БАЗОВЫЕ СТИЛИ ====== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-bg: #21262F;
+    --secondary-bg: rgba(33, 38, 47, 0.8);
+    --accent-color: #0083ff;
+    --text-color: white;
+    --border-color: rgba(255, 255, 255, 0.1);
+    --success-color: #4CAF50;
+    --error-color: #f44336;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: #000;
+    color: var(--text-color);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: 
+        conic-gradient(
+            from 225deg at 59.56% 105.28%, 
+            rgba(33, 38, 47, 0.5) 59deg, 
+            rgba(0, 131.75, 255, 0.5) 97deg, 
+            rgba(33, 38, 47, 0.5) 201deg
+        ), 
+        #646C89;
+    z-index: -1;
+}
+
+/* ====== ПАНЕЛИ ====== */
+.panel {
+    position: absolute;
+    left: 40px;
+    right: 40px;
+    height: 80px;
+    background: var(--primary-bg);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    padding: 0 40px;
+    z-index: 100;
+}
+
+.panel-left, .panel-right {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.panel-right { margin-left: auto; }
+
+.nav-panel { top: 40px; }
+.tools-panel { 
+    top: 140px; 
+    gap: 40px;
+    z-index: 99;
+}
+
+/* ====== КНОПКИ ====== */
+.btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 24px;
+    color: var(--text-color);
+    opacity: 0.9;
+    font-family: 'Roboto', sans-serif;
+    padding: 10px 20px;
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.btn:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.btn:active { transform: translateY(1px); }
+
+.nav-btn { font-size: 24px; }
+.nav-btn.active {
+    background: rgba(255, 255, 255, 0.15);
+    font-weight: 500;
+}
+
+.tool-btn {
+    font-size: 20px;
+    opacity: 0.9;
+    padding: 10px 0;
+}
+
+.tool-btn.active {
+    background: rgba(0, 131.75, 255, 0.3);
+    border: 1px solid rgba(0, 131.75, 255, 0.5);
+    font-weight: 500;
+}
+
+/* ====== ОСНОВНОЙ КОНТЕЙНЕР ====== */
+.site-wrapper {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.main-container {
+    padding: 240px 40px 40px;
+    display: flex;
+    gap: 40px;
+    min-height: 100vh;
+}
+
+/* ====== ЛЕВАЯ ЧАСТЬ - ИЗОБРАЖЕНИЕ ====== */
+.content-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.photo-frame {
+    width: auto;
+    max-width: 100%;
+    min-height: 500px;
+    background: #000;
+    border-radius: 12px;
+    border: 2px solid #333;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+    margin: 0 auto;
+    transition: border-color 0.3s;
+}
+
+.photo-frame.drag-over {
+    border-color: var(--accent-color) !important;
+    border-style: dashed !important;
+    background: rgba(0, 131, 255, 0.05);
+}
+
+.placeholder {
+    text-align: center;
+    color: #666;
+    font-size: 20px;
+    padding: 40px;
+    z-index: 1;
+}
+
+.upload-icon {
+    font-size: 60px;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.upload-hint {
+    display: block;
+    font-size: 16px;
+    color: #888;
+    margin-top: 10px;
+}
+
+.preview-image {
+    display: none;
+    object-fit: contain;
+    max-width: 100%;
+    max-height: 100%;
+    z-index: 2;
+    transform-origin: 0 0;
+}
+
+.image-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ====== КНОПКИ ДЕЙСТВИЙ ====== */
+.action-buttons {
+    display: flex !important;
+    gap: 20px;
+    margin-top: 20px;
+    justify-content: center;
+    width: 100%;
+}
+
+.action-btn {
+    padding: 14px 28px !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    transition: all 0.3s ease !important;
+    min-width: 220px !important;
+    justify-content: center !important;
+    font-family: 'Roboto', sans-serif !important;
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.save-btn {
+    background: linear-gradient(135deg, var(--success-color), #2E7D32) !important;
+    color: white !important;
+}
+
+.delete-btn {
+    background: linear-gradient(135deg, var(--error-color), #c62828) !important;
+    color: white !important;
+}
+
+.action-icon { font-size: 20px !important; }
+.action-text { 
+    font-size: 16px !important; 
+    font-weight: 500 !important; 
+}
+
+/* ====== ПРАВАЯ ЧАСТЬ - ЧАТ ====== */
+.content-right {
+    width: 400px;
+    min-width: 300px;
+}
+
+.chat-frame {
+    width: 100%;
+    height: calc(100vh - 280px);
+    max-height: 700px;
+    border: 2px solid white;
+    border-radius: 12px;
+    background: var(--secondary-bg);
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.frame-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--primary-bg);
+}
+
+.frame-header span {
+    font-size: 24px;
+    font-weight: 500;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.frame-content {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.frame-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.frame-content::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+}
+
+.frame-content::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+.message {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 15px;
+    max-width: 80%;
+    word-wrap: break-word;
+    font-size: 14px;
+}
+
+.message.user { background: rgba(0, 131.75, 255, 0.3); margin-left: auto; }
+.message.system { background: rgba(255, 255, 255, 0.05); font-style: italic; max-width: 100%; }
+
+.frame-input {
+    padding: 20px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    gap: 10px;
+    background: var(--primary-bg);
+}
+
+.input-field {
+    flex: 1;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.input-field:focus { border-color: rgba(0, 131.75, 255, 0.5); }
+.input-field::placeholder { color: rgba(255, 255, 255, 0.5); }
+
+.send-btn {
+    width: 50px;
+    background: rgba(0, 131.75, 255, 0.5);
+    border-radius: 8px;
+    font-size: 20px;
+    padding: 0;
+}
+
+.send-btn:hover { background: rgba(0, 131.75, 255, 0.7); }
+
+/* ====== ЗУМ ====== */
+.zoom-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.zoom-btn {
+    width: 32px;
+    height: 32px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.zoom-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.zoom-info {
+    font-size: 14px;
+    color: white;
+    min-width: 50px;
+    text-align: center;
+    font-weight: 500;
+}
+
+/* ====== ИКОНКИ ====== */
+.icon {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.icon:hover { opacity: 0.8; }
+.icon-img { width: 48px; height: 48px; }
+
+/* ====== АДАПТИВНОСТЬ ====== */
+@media (max-width: 1600px) {
+    .panel { left: 30px; right: 30px; height: 70px; padding: 0 30px; }
+    .nav-panel { top: 30px; }
+    .tools-panel { top: 120px; }
+    .main-container { padding: 210px 30px 30px; gap: 30px; }
+    .panel-left, .panel-right { gap: 30px; }
+    .btn, .nav-btn { font-size: 22px; }
+    .tool-btn { font-size: 18px; }
+    .icon-img { width: 42px; height: 42px; }
+    .content-right { width: 350px; }
+    .frame-header span { font-size: 22px; }
+    .placeholder { font-size: 18px; padding: 30px; }
+    .upload-icon { font-size: 50px; }
+}
+
+@media (max-width: 1366px) {
+    .panel { left: 25px; right: 25px; height: 65px; padding: 0 25px; }
+    .nav-panel { top: 25px; }
+    .tools-panel { top: 110px; }
+    .main-container { padding: 195px 25px 25px; gap: 25px; }
+    .panel-left, .panel-right { gap: 25px; }
+    .btn, .nav-btn { font-size: 20px; padding: 8px 16px; }
+    .tool-btn { font-size: 16px; padding: 8px 0; }
+    .icon-img { width: 38px; height: 38px; }
+    .content-right { width: 300px; }
+    .frame-header span { font-size: 20px; }
+    .frame-header, .frame-content, .frame-input { padding: 15px; }
+    .message, .input-field { font-size: 14px; padding: 10px 14px; }
+    .send-btn { width: 45px; font-size: 18px; }
+    .placeholder { font-size: 16px; padding: 25px; }
+    .upload-icon { font-size: 40px; }
+}
+
+@media (max-width: 1024px) {
+    .panel { left: 20px; right: 20px; height: 60px; padding: 0 20px; }
+    .nav-panel { top: 20px; }
+    .tools-panel { top: 100px; gap: 20px; }
+    .main-container { 
+        padding: 180px 20px 20px; 
+        gap: 20px; 
+        flex-direction: column; 
+    }
+    .panel-left, .panel-right { gap: 20px; }
+    .btn, .nav-btn { font-size: 18px; padding: 6px 12px; }
+    .tool-btn { font-size: 14px; padding: 6px 0; }
+    .icon-img { width: 34px; height: 34px; }
+    .content-right, .chat-frame { width: 100%; height: 400px; }
+    .frame-header span { font-size: 18px; }
+    .message, .input-field { font-size: 13px; padding: 8px 12px; }
+    .send-btn { width: 40px; font-size: 16px; }
+    .placeholder { font-size: 14px; padding: 20px; }
+    .upload-icon { font-size: 30px; }
+    .action-buttons { flex-direction: column; gap: 15px; }
+    .action-btn { width: 100% !important; padding: 12px 20px !important; }
+    .zoom-controls { 
+        margin: 10px auto 0; 
+        order: -1; 
+        width: 100%; 
+        justify-content: center; 
+    }
+    .tools-panel {
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 15px;
+        height: auto;
+        min-height: 60px;
+    }
+}
+
+@media (max-width: 768px) {
+    .action-btn { padding: 10px 20px !important; font-size: 14px !important; }
+    .action-icon { font-size: 18px !important; }
+    .zoom-btn { width: 28px; height: 28px; font-size: 16px; }
+    .zoom-info { font-size: 13px; min-width: 45px; }
+}
